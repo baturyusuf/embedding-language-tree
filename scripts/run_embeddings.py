@@ -86,6 +86,13 @@ def main():
     keys = a.keys.split(",") if a.keys else plan[plan.machine == a.machine].key.tolist()
     table = model_table().set_index("key")
     gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
+    if torch.cuda.is_available():
+        # On Windows the driver silently spills GPU memory into system RAM instead of raising out-of-memory,
+        # which slows a run down by an order of magnitude. Cap PyTorch below the card's memory so that the
+        # batch-size back-off in encode_group is triggered instead.
+        total = torch.cuda.get_device_properties(0).total_memory
+        if total < 12 * 2**30:
+            torch.cuda.set_per_process_memory_fraction((total - 0.75 * 2**30) / total)
     import sentence_transformers
     import transformers
     versions = {"python": platform.python_version(), "torch": torch.__version__, "transformers": transformers.__version__,
@@ -97,13 +104,25 @@ def main():
         if (mdir / "meta.json").exists():
             log(out, f"{key}: done before, skipped")
             continue
+        if (mdir / "running").exists():  # an earlier process died on this model (e.g. a CUDA assert)
+            (mdir / "running").rename(mdir / "crashed")
+        if (mdir / "crashed").exists():
+            log(out, f"{key}: crashed in an earlier process, skipped (delete {mdir / 'crashed'} to retry)")
+            continue
+        mdir.mkdir(parents=True, exist_ok=True)
+        (mdir / "running").write_text(datetime.now(timezone.utc).isoformat())
         try:
             run_model(key, table, inv, inv_hash, out, a, versions)
         except Exception:
             import traceback
             log(out, f"{key}: FAILED\n{traceback.format_exc()}")
-        gc.collect()
-        torch.cuda.empty_cache()
+        (mdir / "running").unlink(missing_ok=True)
+        try:
+            gc.collect()
+            torch.cuda.empty_cache()
+        except Exception as e:
+            log(out, f"CUDA unusable after {key} ({type(e).__name__}); exiting so that a new process can continue")
+            sys.exit(3)
     log(out, "all assigned models finished")
 
 

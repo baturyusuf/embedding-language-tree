@@ -100,6 +100,15 @@ def load(row, device: str = "cuda"):
             raise RuntimeError(f"{key}: remote code loaded from {mod}, expected revision {CODE_REVISION[key]}")
     if key == "nomic-v2":
         _add_v4_extended_attention_mask(model[0].auto_model)
+    # Never truncate beyond the position embeddings (RoBERTa-type models reserve two positions for padding;
+    # sentence-camembert-large declares 514 tokens, which overruns them).
+    cfg = model[0].auto_model.config
+    cfg = getattr(cfg, "text_config", cfg)
+    mpe = getattr(cfg, "max_position_embeddings", None)
+    if mpe:
+        limit = mpe - 2 if getattr(cfg, "model_type", "") in ("roberta", "xlm-roberta", "camembert") else mpe
+        if model.max_seq_length is None or model.max_seq_length > limit:
+            model.max_seq_length = limit
     model.eval()
     return model
 
