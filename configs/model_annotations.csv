@@ -1,0 +1,71 @@
+key,kind,base_key,include_primary,reason
+me5-small,multilingual,,yes,
+me5-base,multilingual,,yes,
+me5-large,multilingual,,yes,
+me5-large-instruct,multilingual,,yes,
+bge-m3,multilingual,,yes,
+labse,multilingual,,yes,
+pm-minilm,multilingual,,yes,
+pm-mpnet,multilingual,,yes,
+qwen3-emb-0.6b,multilingual,,yes,
+qwen3-emb-4b,multilingual,,yes,
+qwen3-emb-8b,multilingual,,yes,
+embeddinggemma,multilingual,,conditional,gated (manual approval); included if access is granted before the runs
+jina-v3,multilingual,,conditional,custom code; included after code review
+gte-multilingual,multilingual,,conditional,custom code; included after code review
+granite-278m,multilingual,,yes,
+arctic-l-v2,multilingual,,yes,
+nomic-v2,multilingual,,yes,
+bilge-emb,llm-derived,,conditional,custom code; included after code review
+tr-e5-large,finetuned-multilingual,me5-large-instruct,yes,
+tr-mteb,monolingual-base,,yes,
+tr-sbert,monolingual-base,,yes,
+tr-bge-m3,finetuned-multilingual,bge-m3,yes,
+az-tema,finetuned-multilingual,labse,no,vocabulary trimmed (72164 < 501153)
+az-labse,finetuned-multilingual,labse,no,vocabulary trimmed (72164 < 501153)
+az-sent,monolingual-base,,yes,
+kk-e5,finetuned-multilingual,me5-base,yes,
+kk-bert,classifier,,no,sequence classifier (duplicate types); not an embedding model
+kk-qwen3,finetuned-multilingual,qwen3-emb-0.6b,no,vocabulary trimmed (32768 < 151669)
+kk-gemma,finetuned-multilingual,embeddinggemma,no,vocabulary trimmed (32768 < 262145)
+uz-e5,finetuned-multilingual,me5-small,yes,
+uz-minilm,finetuned-multilingual,pm-minilm,yes,
+uz-bge-cyrl,finetuned-multilingual,bge-m3,yes,
+uz-gemma,finetuned-multilingual,embeddinggemma,conditional,gated (manual approval); included if access is granted before the runs
+ky-bert,classifier,,no,sequence classifier (STS head); not an embedding model
+tt-enc,monolingual-base,,yes,
+cv-labse,finetuned-multilingual,labse,yes,
+sah-mmbert,finetuned-multilingual,,yes,base (mmBERT) is not an embedding model; no base pair
+sah-labse,finetuned-multilingual,labse,yes,
+ru-user,finetuned-multilingual,bge-m3,no,vocabulary trimmed (46166 < 250002)
+ru-sbert,monolingual-base,,yes,
+pl-mpnet,monolingual-base,,yes,
+cs-simcse,monolingual-base,,yes,
+sk-e5,finetuned-multilingual,me5-large,no,vocabulary trimmed (60002 < 250002)
+sr-minilm,english-base,,yes,English base model (all-MiniLM-L6-v2) fine-tuned for Serbian
+fr-camembert,monolingual-base,,yes,
+it-sbert,monolingual-base,,yes,
+es-sbert,monolingual-base,,yes,
+pt-serafim,monolingual-base,,yes,
+de-sts,monolingual-base,,yes,
+nl-robbert,monolingual-base,,yes,
+sv-sbert,monolingual-base,,yes,
+da-minilm,english-base,,yes,English-vocabulary MiniLM fine-tuned for Danish
+nb-sbert,monolingual-base,,yes,
+fi-sbert,monolingual-base,,yes,
+hu-hubert,monolingual-base,,yes,
+hi-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+mr-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+bn-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+gu-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+pa-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+ta-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+te-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+kn-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+ml-l3,regional-base,,yes,MuRIL-based (Indian multilingual base)
+it-bge-m3,finetuned-multilingual,bge-m3,yes,
+pl-mmlw-e5,finetuned-multilingual,me5-base,yes,
+id-bge-m3,finetuned-multilingual,bge-m3,yes,
+id-sbert,monolingual-base,,yes,
+fr-me5-base,finetuned-multilingual,me5-base,no,vocabulary trimmed (37200 < 250002)
+fr-bge-m3,finetuned-multilingual,bge-m3,no,vocabulary trimmed (37200 < 250002)

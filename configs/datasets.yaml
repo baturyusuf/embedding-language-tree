@@ -1,0 +1,19 @@
+# Evaluation data, pinned to Hugging Face Hub commits (checked 2026-12-17).
+flores_plus:
+  repo: openlanguagedata/flores_plus
+  revision: cc95975e3c0cf80679291780d5f9ce9eb73ba2de
+  license: cc-by-sa-4.0
+  access: gated (terms must be accepted)
+  splits: [dev, devtest]
+sib200:
+  repo: Davlan/sib200
+  revision: 38977a667f6fc264d5c26ec57a01e16db040b358
+  license: cc-by-sa-4.0
+  splits: [train, validation, test]
+belebele:
+  repo: facebook/belebele
+  revision: c8e56b6fb6e58e7000e648ffb8828375ac7c059b
+  license: cc-by-sa-4.0
+tatoeba:
+  repo: mteb/tatoeba-bitext-mining
+  revision: 4f65d2990c55534b6aa84eeb7da78b1f13c97426
