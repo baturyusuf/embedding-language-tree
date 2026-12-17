@@ -88,7 +88,7 @@ def load(row, device: str = "cuda"):
         model = SentenceTransformer(modules=mods, device=device)
     else:
         if key in CODE_REVISION:
-            # sentence-transformers uses model_kwargs["code_revision"] for the repository's own modules
+            # sentence-transformers (5.7, 6.3) takes model_kwargs["code_revision"] for the repository's own modules
             # (e.g. jina's custom_st.py), so pass the model revision there; the code from the other repository
             # is pinned through config_kwargs and checked after loading.
             model_kwargs["code_revision"] = row["revision"]
