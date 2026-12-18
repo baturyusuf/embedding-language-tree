@@ -23,6 +23,9 @@ def synthetic(tmp: Path, noise: float):
     for lang in ["eng_Latn", "aaa_Latn", "bbb_Cyrl"]:
         for i, v in flores_base.items():
             add("flores", lang, "orig", "dev", str(i), "src", "bitext", v)
+    for i in range(5):  # a language with no sentences shared with aaa/bbb (like kaa_Latn vs uzs_Arab)
+        add("flores", "ccc_Latn", "orig", "devtest", str(i), "src", "bitext", rng.normal(size=D))
+        add("flores", "eng_Latn", "orig", "devtest", str(i), "src", "bitext", rng.normal(size=D))
     centroids = {c: 3 * rng.normal(size=D) for c in ["x", "y", "z"]}
     for lang in ["aaa_Latn", "bbb_Cyrl"]:
         for i in range(90):
@@ -49,7 +52,7 @@ def synthetic(tmp: Path, noise: float):
 
 def test_planted_structure_is_recovered(tmp_path):
     inv = synthetic(tmp_path / "m", noise=0.05)
-    summary, items = sc.score_model(inv, tmp_path / "m", ["aaa_Latn", "bbb_Cyrl"], n_jobs=1)
+    summary, items = sc.score_model(inv, tmp_path / "m", ["aaa_Latn", "bbb_Cyrl", "ccc_Latn"], n_jobs=1)
     get = lambda t, l: summary[(summary.task == t) & (summary.lang == l)].iloc[0]
     assert get("flores", "aaa_Latn").score > 0.95
     assert get("sib200", "aaa_Latn").score > 0.9
@@ -62,7 +65,7 @@ def test_planted_structure_is_recovered(tmp_path):
 
 def test_pure_noise_is_at_chance(tmp_path):
     inv = synthetic(tmp_path / "m", noise=50.0)
-    summary, _ = sc.score_model(inv, tmp_path / "m", ["aaa_Latn", "bbb_Cyrl"], n_jobs=1)
+    summary, _ = sc.score_model(inv, tmp_path / "m", ["aaa_Latn", "bbb_Cyrl", "ccc_Latn"], n_jobs=1)
     get = lambda t, l: summary[(summary.task == t) & (summary.lang == l)].iloc[0].score
     assert get("flores", "aaa_Latn") < 0.2           # chance 1/60
     assert get("belebele_p1", "aaa_Latn") < 0.3      # chance 1/20

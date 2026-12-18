@@ -117,6 +117,8 @@ def flores_turkic_pairs(inv: pd.DataFrame, E: Embeddings, turkic: list[str]):
     for i, a in enumerate(langs):
         for b in langs[i + 1:]:
             keys = by[a].index.intersection(by[b].index)
+            if len(keys) == 0:   # kaa_Latn has only devtest, uzs_Arab only dev: no shared sentences
+                continue
             hit = _mine(E.get(by[a].loc[keys, "uid"]), E.get(by[b].loc[keys, "uid"]))
             rows.append(_row("flores_turkic", f"{a}|{b}", "orig", hit.mean(), hit, np.random.default_rng(BOOT_SEED)))
     return rows, []
